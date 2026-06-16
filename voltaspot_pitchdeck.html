@@ -1,0 +1,1209 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>VoltaSpot — Pitch Deck</title>
+<link href="https://fonts.googleapis.com/css2?family=Syne:wght@400;500;600;700;800&family=Instrument+Sans:ital,wght@0,300;0,400;0,500;0,600;1,300;1,400&family=Space+Mono:wght@400;700&display=swap" rel="stylesheet">
+<style>
+:root {
+  --green: #00E87A;
+  --green2: #00ff88;
+  --dark: #080c09;
+  --card: #0e1610;
+  --border: #1a2b1c;
+  --text: #c8dfc9;
+  --muted: #5a7a5c;
+  --accent: #FFD166;
+  --white: #eef7ef;
+  --red: #FF6B6B;
+  --blue: #4CC9F0;
+}
+
+*, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+html, body {
+  width: 100%; height: 100%;
+  background: #050805;
+  font-family: 'Instrument Sans', sans-serif;
+  overflow: hidden;
+}
+
+/* ── DECK SHELL ── */
+.deck {
+  width: 100vw; height: 100vh;
+  display: flex; flex-direction: column;
+  position: relative;
+}
+
+/* ── SLIDE CONTAINER ── */
+.slides-viewport {
+  flex: 1;
+  overflow: hidden;
+  position: relative;
+}
+
+.slides-track {
+  display: flex;
+  height: 100%;
+  transition: transform 0.55s cubic-bezier(0.77,0,0.175,1);
+  will-change: transform;
+}
+
+.slide {
+  min-width: 100vw;
+  height: 100%;
+  position: relative;
+  overflow: hidden;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 5vh 6vw;
+}
+
+/* Noise overlay */
+.slide::after {
+  content: '';
+  position: absolute; inset: 0;
+  background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 200 200' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.85' numOctaves='4' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)' opacity='0.035'/%3E%3C/svg%3E");
+  pointer-events: none; z-index: 10;
+}
+
+/* Shared slide backgrounds */
+.slide-bg {
+  position: absolute; inset: 0;
+  z-index: 0;
+}
+
+.slide-content {
+  position: relative; z-index: 5;
+  width: 100%; max-width: 1200px;
+}
+
+/* ── BOTTOM NAV ── */
+.nav-bar {
+  height: 64px;
+  background: rgba(8,12,9,0.96);
+  border-top: 1px solid var(--border);
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 0 32px;
+  backdrop-filter: blur(10px);
+  position: relative; z-index: 100;
+}
+
+.nav-dots {
+  display: flex; gap: 6px; align-items: center;
+}
+
+.dot {
+  width: 6px; height: 6px; border-radius: 50%;
+  background: var(--border);
+  transition: all 0.3s;
+  cursor: pointer;
+}
+.dot.active { background: var(--green); width: 22px; border-radius: 3px; }
+
+.nav-arrows { display: flex; gap: 10px; }
+
+.nav-btn {
+  width: 40px; height: 40px; border-radius: 8px;
+  background: var(--card); border: 1px solid var(--border);
+  color: var(--text); font-size: 18px;
+  cursor: pointer; display: flex; align-items: center; justify-content: center;
+  transition: all 0.2s;
+}
+.nav-btn:hover { border-color: var(--green); color: var(--green); }
+.nav-btn:disabled { opacity: 0.3; cursor: not-allowed; }
+
+.nav-counter {
+  font-family: 'Space Mono', monospace;
+  font-size: 11px; color: var(--muted);
+  letter-spacing: 2px;
+}
+.nav-counter span { color: var(--green); }
+
+/* ── SLIDE LABEL ── */
+.slide-label {
+  font-family: 'Space Mono', monospace;
+  font-size: 10px; letter-spacing: 3px;
+  text-transform: uppercase;
+  color: var(--green);
+  margin-bottom: 14px;
+  display: flex; align-items: center; gap: 10px;
+}
+.slide-label::before {
+  content: '';
+  display: block; width: 24px; height: 2px;
+  background: var(--green);
+}
+
+/* ── TYPOGRAPHY ── */
+.display {
+  font-family: 'Syne', sans-serif;
+  line-height: 0.95;
+  letter-spacing: -0.02em;
+  color: var(--white);
+}
+.d-xl { font-size: clamp(52px, 7vw, 96px); font-weight: 800; }
+.d-lg { font-size: clamp(38px, 5vw, 68px); font-weight: 800; }
+.d-md { font-size: clamp(28px, 3.5vw, 48px); font-weight: 700; }
+.d-sm { font-size: clamp(22px, 2.5vw, 34px); font-weight: 700; }
+
+.body-lg { font-size: clamp(14px, 1.6vw, 18px); line-height: 1.65; color: var(--text); font-weight: 300; }
+.body-md { font-size: clamp(12px, 1.2vw, 15px); line-height: 1.6; color: var(--text); font-weight: 300; }
+.body-sm { font-size: clamp(11px, 1vw, 13px); line-height: 1.5; color: var(--muted); }
+
+.green { color: var(--green); }
+.accent { color: var(--accent); }
+.white { color: var(--white); }
+.muted { color: var(--muted); }
+
+/* ── COMPONENTS ── */
+.pill {
+  display: inline-flex; align-items: center; gap: 6px;
+  padding: 5px 14px; border-radius: 20px;
+  font-size: 11px; font-weight: 600; letter-spacing: 0.5px;
+}
+.pill-green { background: rgba(0,232,122,0.12); border: 1px solid rgba(0,232,122,0.3); color: var(--green); }
+.pill-yellow { background: rgba(255,209,102,0.12); border: 1px solid rgba(255,209,102,0.3); color: var(--accent); }
+.pill-blue { background: rgba(76,201,240,0.12); border: 1px solid rgba(76,201,240,0.3); color: var(--blue); }
+.pill-red { background: rgba(255,107,107,0.12); border: 1px solid rgba(255,107,107,0.3); color: var(--red); }
+
+.kpi {
+  background: var(--card);
+  border: 1px solid var(--border);
+  border-radius: 14px;
+  padding: 20px 22px;
+  position: relative; overflow: hidden;
+}
+.kpi::before {
+  content: ''; position: absolute; top: 0; left: 0; right: 0; height: 2px;
+  background: var(--kpi-color, var(--green));
+}
+.kpi-val {
+  font-family: 'Syne', sans-serif;
+  font-size: clamp(28px, 3.5vw, 44px);
+  font-weight: 800; line-height: 1;
+  color: var(--kpi-color, var(--green));
+  margin-bottom: 4px;
+}
+.kpi-lbl { font-size: 11px; color: var(--muted); letter-spacing: 1px; text-transform: uppercase; font-family: 'Space Mono', monospace; }
+.kpi-sub { font-size: 12px; color: var(--text); margin-top: 4px; }
+
+.card {
+  background: var(--card);
+  border: 1px solid var(--border);
+  border-radius: 14px;
+  padding: 20px 22px;
+}
+
+.divider { width: 100%; height: 1px; background: var(--border); margin: 20px 0; }
+
+/* Grid helpers */
+.g2 { display: grid; grid-template-columns: 1fr 1fr; gap: 16px; }
+.g3 { display: grid; grid-template-columns: 1fr 1fr 1fr; gap: 14px; }
+.g4 { display: grid; grid-template-columns: repeat(4,1fr); gap: 12px; }
+.g5 { display: grid; grid-template-columns: repeat(5,1fr); gap: 10px; }
+
+.flex { display: flex; }
+.flex-col { display: flex; flex-direction: column; }
+.gap8 { gap: 8px; } .gap12 { gap: 12px; } .gap16 { gap: 16px; } .gap20 { gap: 20px; } .gap28 { gap: 28px; }
+.mt8 { margin-top: 8px; } .mt12 { margin-top: 12px; } .mt16 { margin-top: 16px; }
+.mt20 { margin-top: 20px; } .mt28 { margin-top: 28px; } .mt36 { margin-top: 36px; }
+.mb8 { margin-bottom: 8px; } .mb12 { margin-bottom: 12px; } .mb16 { margin-bottom: 16px; }
+
+/* UL styled */
+.ul-clean { list-style: none; display: flex; flex-direction: column; gap: 8px; }
+.ul-clean li { font-size: clamp(12px,1.2vw,14px); color: var(--text); padding-left: 16px; position: relative; line-height: 1.5; }
+.ul-clean li::before { content: '›'; position: absolute; left: 0; color: var(--green); font-size: 15px; line-height: 1.3; }
+
+/* ── SLIDE-SPECIFIC ── */
+
+/* S1 COVER */
+#s1 .slide-bg {
+  background: radial-gradient(ellipse 80% 70% at 60% 50%, rgba(0,232,122,0.07) 0%, transparent 70%),
+              radial-gradient(ellipse 40% 40% at 10% 80%, rgba(76,201,240,0.04) 0%, transparent 60%),
+              linear-gradient(160deg, #080c09 0%, #060a07 100%);
+}
+.cover-bolt {
+  font-size: clamp(60px,8vw,110px);
+  line-height: 1;
+  filter: drop-shadow(0 0 40px rgba(0,232,122,0.5));
+}
+.cover-tagline {
+  font-size: clamp(13px,1.4vw,17px);
+  color: var(--muted);
+  letter-spacing: 1px;
+  line-height: 1.6;
+  max-width: 560px;
+}
+.cover-pill-row { display: flex; gap: 10px; flex-wrap: wrap; }
+
+/* S2 PROBLEM */
+#s2 .slide-bg {
+  background: linear-gradient(135deg, #080c09 0%, #0a0f0b 100%);
+}
+.problem-stat {
+  background: rgba(255,107,107,0.06);
+  border: 1px solid rgba(255,107,107,0.15);
+  border-radius: 12px;
+  padding: 20px;
+  text-align: center;
+}
+.problem-num {
+  font-family: 'Syne', sans-serif;
+  font-size: clamp(32px,4vw,54px);
+  font-weight: 800;
+  color: var(--red);
+  line-height: 1;
+}
+
+/* S3 OPPORTUNITY */
+#s3 .slide-bg {
+  background: radial-gradient(ellipse 60% 60% at 80% 20%, rgba(0,232,122,0.05) 0%, transparent 60%),
+              linear-gradient(160deg, #080c09, #060a07);
+}
+.opp-bar { height: 8px; border-radius: 4px; background: var(--border); overflow: hidden; margin-top: 6px; }
+.opp-fill { height: 100%; border-radius: 4px; background: var(--green); }
+
+/* S4 SOLUTION */
+#s4 .slide-bg {
+  background: linear-gradient(145deg, #0b1209 0%, #080c09 100%);
+}
+.solution-icon { font-size: 28px; margin-bottom: 10px; }
+
+/* S5 PRODUCT */
+#s5 .slide-bg {
+  background: radial-gradient(ellipse 70% 50% at 50% 100%, rgba(0,232,122,0.04) 0%, transparent 70%),
+              linear-gradient(160deg, #080c09, #060a07);
+}
+.feature-card {
+  background: var(--card);
+  border: 1px solid var(--border);
+  border-radius: 12px;
+  padding: 18px;
+  display: flex; flex-direction: column; gap: 8px;
+  transition: border-color 0.2s;
+}
+.feature-card:hover { border-color: rgba(0,232,122,0.3); }
+.feat-icon { font-size: 24px; }
+.feat-title { font-size: clamp(12px,1.2vw,14px); font-weight: 600; color: var(--white); }
+.feat-body { font-size: clamp(11px,1vw,12.5px); color: var(--muted); line-height: 1.5; }
+
+/* S6 MARKET */
+#s6 .slide-bg {
+  background: linear-gradient(145deg, #080c09, #060a07);
+}
+.market-ring {
+  width: clamp(120px,15vw,180px);
+  height: clamp(120px,15vw,180px);
+  border-radius: 50%;
+  display: flex; align-items: center; justify-content: center;
+  flex-direction: column;
+  text-align: center;
+  flex-shrink: 0;
+}
+.ring-tam { border: 2px solid rgba(0,232,122,0.2); background: rgba(0,232,122,0.04); }
+.ring-sam { border: 2px solid rgba(0,232,122,0.4); background: rgba(0,232,122,0.08); }
+.ring-som { border: 2px solid var(--green); background: rgba(0,232,122,0.14); box-shadow: 0 0 24px rgba(0,232,122,0.1); }
+.ring-val { font-family:'Syne',sans-serif; font-size:clamp(18px,2vw,26px); font-weight:800; color:var(--green); }
+.ring-lbl { font-size:10px; letter-spacing:1.5px; color:var(--muted); font-family:'Space Mono',monospace; }
+
+/* S7 BIZ MODEL */
+#s7 .slide-bg {
+  background: radial-gradient(ellipse 50% 60% at 20% 50%, rgba(76,201,240,0.04) 0%, transparent 60%),
+              linear-gradient(160deg, #080c09, #060a07);
+}
+.rev-row {
+  display: flex; align-items: center; justify-content: space-between;
+  padding: 10px 14px;
+  background: rgba(0,232,122,0.04);
+  border: 1px solid rgba(0,232,122,0.1);
+  border-radius: 8px;
+  font-size: clamp(12px,1.1vw,13.5px);
+}
+.rev-val { font-family:'Space Mono',monospace; font-size:11px; color:var(--green); }
+
+/* S8 TRACTION */
+#s8 .slide-bg {
+  background: linear-gradient(145deg, #080c09, #060a07);
+}
+
+/* S9 FINANCIALS */
+#s9 .slide-bg {
+  background: radial-gradient(ellipse 60% 60% at 80% 80%, rgba(0,232,122,0.04) 0%, transparent 60%),
+              linear-gradient(160deg, #080c09, #060a07);
+}
+.fin-scenario {
+  border-radius: 12px;
+  padding: 18px;
+  border: 1px solid var(--border);
+}
+.fin-scenario.highlight { border-color: var(--green); background: rgba(0,232,122,0.04); }
+
+/* S10 COMPETITION */
+#s10 .slide-bg { background: linear-gradient(145deg, #080c09, #060a07); }
+.comp-row {
+  display: flex; align-items: center;
+  padding: 10px 0;
+  border-bottom: 1px solid var(--border);
+  gap: 12px;
+  font-size: clamp(11px,1.1vw,13px);
+}
+.comp-row:last-child { border-bottom: none; }
+.comp-check { font-size: 14px; }
+
+/* S11 ROADMAP */
+#s11 .slide-bg {
+  background: radial-gradient(ellipse 70% 40% at 50% 0%, rgba(0,232,122,0.05) 0%, transparent 60%),
+              linear-gradient(160deg, #080c09, #060a07);
+}
+.road-phase {
+  background: var(--card);
+  border: 1px solid var(--border);
+  border-radius: 12px;
+  padding: 16px;
+  position: relative;
+}
+.road-phase::before {
+  content: '';
+  position: absolute; top: 0; left: 0; right: 0; height: 3px;
+  background: var(--phase-color, var(--green));
+  border-radius: 12px 12px 0 0;
+}
+.road-phase.active { border-color: var(--green); box-shadow: 0 0 20px rgba(0,232,122,0.07); }
+.phase-time { font-family:'Space Mono',monospace; font-size:10px; letter-spacing:1.5px; color:var(--muted); margin-bottom:6px; }
+.phase-title { font-size:clamp(12px,1.2vw,14px); font-weight:600; color:var(--white); margin-bottom:8px; }
+
+/* S12 TEAM / STRUCTURE */
+#s12 .slide-bg { background: linear-gradient(145deg, #080c09, #060a07); }
+.team-card {
+  background: var(--card);
+  border: 1px solid var(--border);
+  border-radius: 14px;
+  padding: 20px;
+  text-align: center;
+}
+.team-avatar {
+  width: 56px; height: 56px; border-radius: 50%;
+  background: rgba(0,232,122,0.1);
+  border: 2px solid rgba(0,232,122,0.3);
+  display: flex; align-items: center; justify-content: center;
+  font-size: 24px;
+  margin: 0 auto 12px;
+}
+
+/* S13 USE OF FUNDS */
+#s13 .slide-bg {
+  background: radial-gradient(ellipse 50% 60% at 80% 50%, rgba(255,209,102,0.04) 0%, transparent 60%),
+              linear-gradient(160deg, #080c09, #060a07);
+}
+.fund-bar-row { margin-bottom: 14px; }
+.fund-bar-label { display:flex; justify-content:space-between; margin-bottom:5px; font-size:clamp(12px,1.1vw,13.5px); }
+.fund-bar-track { height: 10px; background: var(--border); border-radius: 5px; overflow: hidden; }
+.fund-bar-fill { height: 100%; border-radius: 5px; }
+
+/* S14 INVESTMENT ASK */
+#s14 .slide-bg {
+  background: radial-gradient(ellipse 80% 70% at 50% 50%, rgba(0,232,122,0.06) 0%, transparent 65%),
+              linear-gradient(160deg, #080c09, #060a07);
+}
+.ask-box {
+  background: linear-gradient(135deg, #0f2416, #0a1a0e);
+  border: 1px solid rgba(0,232,122,0.3);
+  border-radius: 18px;
+  padding: 32px;
+  box-shadow: 0 0 60px rgba(0,232,122,0.07);
+  text-align: center;
+}
+.ask-amount {
+  font-family: 'Syne', sans-serif;
+  font-size: clamp(52px,7vw,88px);
+  font-weight: 800;
+  color: var(--green);
+  line-height: 1;
+  letter-spacing: -0.02em;
+  text-shadow: 0 0 40px rgba(0,232,122,0.3);
+}
+
+/* S15 CLOSING */
+#s15 .slide-bg {
+  background: radial-gradient(ellipse 100% 80% at 50% 50%, rgba(0,232,122,0.08) 0%, transparent 65%),
+              linear-gradient(160deg, #080c09, #050805);
+}
+
+/* ── ANIMATIONS ── */
+.slide-content { opacity: 0; transform: translateY(18px); transition: opacity 0.5s ease 0.1s, transform 0.5s ease 0.1s; }
+.slide.visible .slide-content { opacity: 1; transform: translateY(0); }
+
+/* Stagger children */
+.stagger > * { opacity: 0; transform: translateY(14px); transition: opacity 0.4s ease, transform 0.4s ease; }
+.slide.visible .stagger > *:nth-child(1) { opacity:1; transform:translateY(0); transition-delay:0.15s; }
+.slide.visible .stagger > *:nth-child(2) { opacity:1; transform:translateY(0); transition-delay:0.25s; }
+.slide.visible .stagger > *:nth-child(3) { opacity:1; transform:translateY(0); transition-delay:0.35s; }
+.slide.visible .stagger > *:nth-child(4) { opacity:1; transform:translateY(0); transition-delay:0.45s; }
+.slide.visible .stagger > *:nth-child(5) { opacity:1; transform:translateY(0); transition-delay:0.55s; }
+.slide.visible .stagger > *:nth-child(6) { opacity:1; transform:translateY(0); transition-delay:0.65s; }
+.slide.visible .stagger > *:nth-child(7) { opacity:1; transform:translateY(0); transition-delay:0.75s; }
+
+/* Progress bar animation */
+.slide.visible .opp-fill,
+.slide.visible .fund-bar-fill { transition: width 1s ease 0.5s; }
+
+/* Keyboard hint */
+.key-hint { font-family:'Space Mono',monospace; font-size:10px; color:var(--muted); display:flex; align-items:center; gap:6px; }
+.key { background:var(--card); border:1px solid var(--border); border-radius:4px; padding:2px 7px; font-size:10px; }
+
+@media (max-width: 768px) {
+  .g3, .g4, .g5 { grid-template-columns: 1fr 1fr; }
+  .g2 { grid-template-columns: 1fr; }
+  .slide { padding: 3vh 4vw; }
+  .nav-bar { padding: 0 16px; }
+}
+</style>
+</head>
+<body>
+
+<div class="deck">
+  <div class="slides-viewport">
+    <div class="slides-track" id="track">
+
+      <!-- ══════════════════════════════ SLIDE 1 — COVER ══ -->
+      <div class="slide" id="s1">
+        <div class="slide-bg"></div>
+        <div class="slide-content" style="max-width:1100px;">
+          <div class="flex gap20" style="align-items:flex-start; flex-wrap:wrap;">
+            <div style="flex:1; min-width:300px;" class="flex-col gap20 stagger">
+              <div class="cover-pill-row">
+                <div class="pill pill-green">⚡ Mobilidade Elétrica</div>
+                <div class="pill pill-yellow">🇧🇷 Brasil Interior</div>
+                <div class="pill pill-blue">🤖 Self-Service</div>
+              </div>
+              <div>
+                <div class="display d-xl" style="margin-bottom:14px;">Volta<span class="green">Spot</span></div>
+                <div class="cover-tagline">A primeira rede de recarga elétrica + experiência completa nas rodovias secundárias e cidades médias do Brasil — 100% automatizada.</div>
+              </div>
+              <div class="flex gap20" style="flex-wrap:wrap;">
+                <div><div class="display d-sm green">R$450k</div><div class="body-sm">Investimento Piloto</div></div>
+                <div style="width:1px; background:var(--border);"></div>
+                <div><div class="display d-sm accent">18–30 meses</div><div class="body-sm">Payback estimado</div></div>
+                <div style="width:1px; background:var(--border);"></div>
+                <div><div class="display d-sm white">MG · RJ · ES</div><div class="body-sm">Regiões-alvo</div></div>
+              </div>
+            </div>
+            <div style="flex-shrink:0; text-align:center;" class="flex-col gap12" style="align-items:center;">
+              <div class="cover-bolt">⚡</div>
+              <div class="body-sm" style="text-align:center; max-width:160px;">Recarga + Descanso + Conveniência</div>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- ══════════════════════════════ SLIDE 2 — PROBLEMA ══ -->
+      <div class="slide" id="s2">
+        <div class="slide-bg"></div>
+        <div class="slide-content">
+          <div class="stagger">
+            <div class="slide-label">02 — O Problema</div>
+            <div class="display d-lg mb16">O Brasil elétrico<br><span class="green">não tem onde recarregar</span><br>fora das capitais.</div>
+            <div class="g3 mt20">
+              <div class="problem-stat">
+                <div class="problem-num">94%</div>
+                <div class="body-sm mt8">dos pontos de recarga públicos estão concentrados nas capitais e regiões metropolitanas</div>
+              </div>
+              <div class="problem-stat">
+                <div class="problem-num">+120%</div>
+                <div class="body-sm mt8">crescimento anual da frota de veículos elétricos no Brasil em 2023–2024</div>
+              </div>
+              <div class="problem-stat">
+                <div class="problem-num">0</div>
+                <div class="body-sm mt8">redes estruturadas de recarga com serviços nas rodovias secundárias brasileiras</div>
+              </div>
+            </div>
+            <div class="card mt16">
+              <div class="body-lg"><span class="accent">"</span> O motorista de EV que precisa viajar pelo interior do Brasil hoje está por conta própria. Não há infraestrutura, não há segurança de alcance. Isso trava a adoção do veículo elétrico fora dos grandes centros. <span class="accent">"</span></div>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- ══════════════════════════════ SLIDE 3 — OPORTUNIDADE ══ -->
+      <div class="slide" id="s3">
+        <div class="slide-bg"></div>
+        <div class="slide-content">
+          <div class="stagger">
+            <div class="slide-label">03 — A Oportunidade</div>
+            <div class="display d-lg mb16">Mercado virgem.<br><span class="green">Janela aberta agora.</span></div>
+            <div class="g2 mt12">
+              <div class="flex-col gap12">
+                <div class="card">
+                  <div class="display d-sm green">1,2 milhão</div>
+                  <div class="body-sm mt8">EVs projetados no Brasil até 2027 — crescimento de 5x sobre 2023</div>
+                  <div class="opp-bar mt8"><div class="opp-fill" style="width:0%" data-w="72%"></div></div>
+                </div>
+                <div class="card">
+                  <div class="display d-sm accent">5.570</div>
+                  <div class="body-sm mt8">municípios brasileiros — menos de 3% têm qualquer infraestrutura de recarga</div>
+                  <div class="opp-bar mt8"><div class="opp-fill" style="width:0%; background:var(--accent);" data-w="3%"></div></div>
+                </div>
+                <div class="card">
+                  <div class="display d-sm blue">R$4,2 bi</div>
+                  <div class="body-sm mt8">mercado endereçável de infraestrutura EV no Brasil até 2030 (estimativa BloombergNEF)</div>
+                  <div class="opp-bar mt8"><div class="opp-fill" style="width:0%; background:var(--blue);" data-w="55%"></div></div>
+                </div>
+              </div>
+              <div class="flex-col gap12">
+                <div class="card" style="flex:1;">
+                  <div class="body-md mb12">Por que <strong class="white">agora</strong> é o momento:</div>
+                  <ul class="ul-clean">
+                    <li>Montadoras como BYD, Volvo e Stellantis aceleram lançamentos de modelos acessíveis no Brasil</li>
+                    <li>Governo Federal zerou IPI para EVs até 2026 — frota vai explodir</li>
+                    <li>CEMIG, EDP e ENEL têm programas de cofinanciamento de EVSE ativos</li>
+                    <li>Custo dos carregadores DC caiu 60% em 3 anos — viabilidade econômica atingida</li>
+                    <li>Primeiro entrante tem vantagem de marca e territorialidade nas rodovias</li>
+                  </ul>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- ══════════════════════════════ SLIDE 4 — SOLUÇÃO ══ -->
+      <div class="slide" id="s4">
+        <div class="slide-bg"></div>
+        <div class="slide-content">
+          <div class="stagger">
+            <div class="slide-label">04 — A Solução</div>
+            <div class="display d-lg mb8">VoltaSpot: recarregue,<br><span class="green">descanse, siga viagem.</span></div>
+            <div class="body-lg muted mb20">Um ponto de parada completo, 100% automatizado, estrategicamente posicionado onde o motorista mais precisa.</div>
+            <div class="g3">
+              <div class="card">
+                <div class="solution-icon">⚡</div>
+                <div class="display d-sm white mb8">Recarga Rápida</div>
+                <div class="body-md">Carregadores DC Fast 50kW + AC Nível 2 disponíveis 24/7. Pagamento via app, QR Code ou cartão. Sem atendentes, sem filas.</div>
+              </div>
+              <div class="card" style="border-color:rgba(0,232,122,0.3);">
+                <div class="solution-icon">🏪</div>
+                <div class="display d-sm green mb8">Experiência Completa</div>
+                <div class="body-md">Enquanto espera: vending machines de alimentos, loja de conveniência self-service, Wi-Fi premium e entretenimento digital.</div>
+              </div>
+              <div class="card">
+                <div class="solution-icon">🤖</div>
+                <div class="display d-sm white mb8">Operação Autônoma</div>
+                <div class="body-md">Gestão remota via IoT, câmeras 24h, pagamentos automáticos. Custo operacional mínimo sem equipe presencial fixa.</div>
+              </div>
+            </div>
+            <div class="card mt12" style="background: rgba(0,232,122,0.04); border-color: rgba(0,232,122,0.2);">
+              <div class="flex gap16" style="align-items:center; flex-wrap:wrap;">
+                <div class="pill pill-green">📍 Localização estratégica</div>
+                <div class="pill pill-blue">📱 App próprio</div>
+                <div class="pill pill-yellow">🔁 Receita recorrente múltipla</div>
+                <div class="pill pill-green">🚀 Modelo franqueável</div>
+                <div class="pill pill-blue">🌱 Identidade ESG</div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- ══════════════════════════════ SLIDE 5 — PRODUTO ══ -->
+      <div class="slide" id="s5">
+        <div class="slide-bg"></div>
+        <div class="slide-content">
+          <div class="stagger">
+            <div class="slide-label">05 — O Produto</div>
+            <div class="display d-md mb20">Como funciona <span class="green">na prática</span></div>
+            <div class="g2 mb16">
+              <div class="flex-col gap12">
+                <div class="body-md white" style="font-weight:600;">Jornada do Motorista</div>
+                <div style="display:flex; flex-direction:column; gap:10px;">
+                  <div class="flex gap12" style="align-items:center;">
+                    <div style="width:32px;height:32px;border-radius:8px;background:rgba(0,232,122,0.1);border:1px solid rgba(0,232,122,0.2);display:flex;align-items:center;justify-content:center;font-size:14px;flex-shrink:0;">1</div>
+                    <div class="body-md">Localiza o VoltaSpot no Waze / Google Maps / app</div>
+                  </div>
+                  <div class="flex gap12" style="align-items:center;">
+                    <div style="width:32px;height:32px;border-radius:8px;background:rgba(0,232,122,0.1);border:1px solid rgba(0,232,122,0.2);display:flex;align-items:center;justify-content:center;font-size:14px;flex-shrink:0;">2</div>
+                    <div class="body-md">Chega ao ponto — estaciona na vaga de recarga</div>
+                  </div>
+                  <div class="flex gap12" style="align-items:center;">
+                    <div style="width:32px;height:32px;border-radius:8px;background:rgba(0,232,122,0.1);border:1px solid rgba(0,232,122,0.2);display:flex;align-items:center;justify-content:center;font-size:14px;flex-shrink:0;">3</div>
+                    <div class="body-md">Conecta o cabo — paga via QR Code, app ou cartão</div>
+                  </div>
+                  <div class="flex gap12" style="align-items:center;">
+                    <div style="width:32px;height:32px;border-radius:8px;background:rgba(0,232,122,0.1);border:1px solid rgba(0,232,122,0.2);display:flex;align-items:center;justify-content:center;font-size:14px;flex-shrink:0;">4</div>
+                    <div class="body-md">Aproveita a lanchonete, loja e Wi-Fi enquanto aguarda</div>
+                  </div>
+                  <div class="flex gap12" style="align-items:center;">
+                    <div style="width:32px;height:32px;border-radius:8px;background:rgba(0,232,122,0.1);border:1px solid rgba(0,232,122,0.2);display:flex;align-items:center;justify-content:center;font-size:14px;flex-shrink:0;">5</div>
+                    <div class="body-md">Recebe notificação de recarga concluída — segue viagem</div>
+                  </div>
+                </div>
+              </div>
+              <div class="flex-col gap10">
+                <div class="body-md white" style="font-weight:600;">Infraestrutura do Ponto</div>
+                <div class="g2" style="gap:10px;">
+                  <div class="feature-card"><div class="feat-icon">🔌</div><div class="feat-title">2 × DC Fast 50kW</div><div class="feat-body">Recarga em 30–60 min</div></div>
+                  <div class="feature-card"><div class="feat-icon">🔋</div><div class="feat-title">2 × AC 22kW</div><div class="feat-body">Recarga em 2–4h</div></div>
+                  <div class="feature-card"><div class="feat-icon">🏪</div><div class="feat-title">4 Vending Machines</div><div class="feat-body">Alimentos 24/7</div></div>
+                  <div class="feature-card"><div class="feat-icon">📱</div><div class="feat-title">2 Totens Smart</div><div class="feat-body">Autoatendimento</div></div>
+                  <div class="feature-card"><div class="feat-icon">📡</div><div class="feat-title">Wi-Fi Premium</div><div class="feat-body">+ entretenimento</div></div>
+                  <div class="feature-card"><div class="feat-icon">🔐</div><div class="feat-title">CCTV + IoT</div><div class="feat-body">Segurança 24h</div></div>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- ══════════════════════════════ SLIDE 6 — MERCADO ══ -->
+      <div class="slide" id="s6">
+        <div class="slide-bg"></div>
+        <div class="slide-content">
+          <div class="stagger">
+            <div class="slide-label">06 — Tamanho de Mercado</div>
+            <div class="display d-lg mb20">Um mercado de <span class="green">bilhões</span><br>sendo construído agora.</div>
+            <div class="flex gap28 mt12" style="align-items:center; flex-wrap:wrap; justify-content:center;">
+              <div class="ring-tam market-ring">
+                <div class="ring-val" style="font-size:clamp(16px,2vw,22px); color:rgba(0,232,122,0.5);">R$4,2bi</div>
+                <div class="ring-lbl">TAM</div>
+                <div style="font-size:10px;color:var(--muted);margin-top:4px;text-align:center;">Infra EV<br>Brasil 2030</div>
+              </div>
+              <div class="ring-sam market-ring">
+                <div class="ring-val" style="font-size:clamp(14px,1.8vw,20px);">R$820mi</div>
+                <div class="ring-lbl">SAM</div>
+                <div style="font-size:10px;color:var(--muted);margin-top:4px;text-align:center;">Rodovias sec.<br>+ cidades médias</div>
+              </div>
+              <div class="ring-som market-ring">
+                <div class="ring-val">R$48mi</div>
+                <div class="ring-lbl">SOM</div>
+                <div style="font-size:10px;color:var(--muted);margin-top:4px;text-align:center;">MG + RJ + ES<br>5 anos</div>
+              </div>
+            </div>
+            <div class="g3 mt20">
+              <div class="card">
+                <div class="display d-sm green">3 milhões</div>
+                <div class="body-sm mt8">motoristas que fazem viagens inter-regionais mensalmente nas regiões MG/RJ/ES</div>
+              </div>
+              <div class="card">
+                <div class="display d-sm accent">380 mil</div>
+                <div class="body-sm mt8">motoristas de aplicativo (Uber/99) nas cidades médias das 3 regiões — público de assinatura</div>
+              </div>
+              <div class="card">
+                <div class="display d-sm blue">+280</div>
+                <div class="body-sm mt8">municípios entre 20k e 300k habitantes nas 3 regiões sem nenhum ponto de recarga</div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- ══════════════════════════════ SLIDE 7 — MODELO DE NEGÓCIO ══ -->
+      <div class="slide" id="s7">
+        <div class="slide-bg"></div>
+        <div class="slide-content">
+          <div class="stagger">
+            <div class="slide-label">07 — Modelo de Negócio</div>
+            <div class="display d-md mb20">Múltiplas fontes de receita.<br><span class="green">Nenhuma ociosa.</span></div>
+            <div class="g2">
+              <div class="flex-col gap10">
+                <div class="body-md white mb8" style="font-weight:600;">Fontes de Receita</div>
+                <div class="rev-row"><span>⚡ Recarga por kWh (R$2,50–4,00/kWh)</span><span class="rev-val">Principal</span></div>
+                <div class="rev-row"><span>⏱ Recarga por tempo de conexão</span><span class="rev-val">Complementar</span></div>
+                <div class="rev-row"><span>📋 Assinatura mensal (motoristas de app)</span><span class="rev-val">Recorrente</span></div>
+                <div class="rev-row"><span>🍔 Vending machines / alimentação</span><span class="rev-val">Margem 40%</span></div>
+                <div class="rev-row"><span>🛍 Loja conveniência self-service</span><span class="rev-val">Margem 35%</span></div>
+                <div class="rev-row"><span>📺 Publicidade no totem / digital signage</span><span class="rev-val">R$800–2k/mês</span></div>
+                <div class="rev-row"><span>📡 Wi-Fi premium / streaming</span><span class="rev-val">Anciliar</span></div>
+                <div class="rev-row" style="border-color:rgba(255,209,102,0.2); background:rgba(255,209,102,0.04);"><span class="accent">🤝 Taxa de franquia + royalties (futuro)</span><span class="rev-val" style="color:var(--accent);">Alto valor</span></div>
+              </div>
+              <div class="flex-col gap12">
+                <div class="body-md white mb8" style="font-weight:600;">Composição da Receita (ponto maduro)</div>
+                <div class="card" style="flex:1;">
+                  <div style="display:flex; flex-direction:column; gap:10px;">
+                    <div>
+                      <div style="display:flex;justify-content:space-between;font-size:12px;margin-bottom:4px;"><span>Recarga EV</span><span class="green">55%</span></div>
+                      <div class="opp-bar"><div class="opp-fill" style="width:0%" data-w="55%"></div></div>
+                    </div>
+                    <div>
+                      <div style="display:flex;justify-content:space-between;font-size:12px;margin-bottom:4px;"><span>Alimentação / Conveniência</span><span style="color:var(--accent);">38%</span></div>
+                      <div class="opp-bar"><div class="opp-fill" style="width:0%; background:var(--accent);" data-w="38%"></div></div>
+                    </div>
+                    <div>
+                      <div style="display:flex;justify-content:space-between;font-size:12px;margin-bottom:4px;"><span>Publicidade + Wi-Fi</span><span style="color:var(--blue);">7%</span></div>
+                      <div class="opp-bar"><div class="opp-fill" style="width:0%; background:var(--blue);" data-w="7%"></div></div>
+                    </div>
+                    <div class="divider"></div>
+                    <div class="kpi" style="--kpi-color:var(--green);">
+                      <div class="kpi-val">R$35–60k</div>
+                      <div class="kpi-lbl">Receita mensal estimada (ponto maduro)</div>
+                    </div>
+                  </div>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- ══════════════════════════════ SLIDE 8 — SEGMENTOS ══ -->
+      <div class="slide" id="s8">
+        <div class="slide-bg"></div>
+        <div class="slide-content">
+          <div class="stagger">
+            <div class="slide-label">08 — Clientes & Canais</div>
+            <div class="display d-md mb20">Três públicos.<br><span class="green">Uma plataforma.</span></div>
+            <div class="g3 mb16">
+              <div class="card">
+                <div style="font-size:32px; margin-bottom:12px;">🚗</div>
+                <div class="display d-sm white mb8">Motoristas de Viagem</div>
+                <div class="body-md mb12">Classe B/C fazendo viagens inter-regionais. Ansiosos por autonomia e segurança de alcance.</div>
+                <ul class="ul-clean">
+                  <li>Ticket médio alto (recarga completa)</li>
+                  <li>Gasto em alimentação e conveniência</li>
+                  <li>Indicação orgânica para comunidades EV</li>
+                </ul>
+              </div>
+              <div class="card" style="border-color:rgba(0,232,122,0.3);">
+                <div style="font-size:32px; margin-bottom:12px;">🏘️</div>
+                <div class="display d-sm green mb8">Moradores Locais</div>
+                <div class="body-md mb12">Proprietários de EVs em cidades médias sem rede de recarga domiciliar adequada.</div>
+                <ul class="ul-clean">
+                  <li>Alta frequência — 2–4x por semana</li>
+                  <li>Candidatos ideais para assinatura mensal</li>
+                  <li>Base estável de receita recorrente</li>
+                </ul>
+              </div>
+              <div class="card">
+                <div style="font-size:32px; margin-bottom:12px;">📱</div>
+                <div class="display d-sm accent mb8">App Drivers (Uber/99)</div>
+                <div class="body-md mb12">Motoristas de aplicativo de alta frequência — sensíveis a custo, buscam previsibilidade.</div>
+                <ul class="ul-clean">
+                  <li>Assinatura mensal R$199–399</li>
+                  <li>Recarga diária ou interdiária</li>
+                  <li>Efeito de rede — indicam para colegas</li>
+                </ul>
+              </div>
+            </div>
+            <div class="card">
+              <div class="body-md white mb12" style="font-weight:600;">Canais de Aquisição</div>
+              <div class="flex gap10" style="flex-wrap:wrap;">
+                <div class="pill pill-green">📍 Waze & Google Maps</div>
+                <div class="pill pill-blue">📱 App VoltaSpot</div>
+                <div class="pill pill-yellow">🔌 PlugShare</div>
+                <div class="pill pill-green">📸 Comunidades EV (Instagram/TikTok)</div>
+                <div class="pill pill-blue">🤝 Parceria montadoras BYD / Volvo</div>
+                <div class="pill pill-yellow">🛣️ Sinalização na rodovia</div>
+                <div class="pill pill-green">💬 WhatsApp grupos de motoristas</div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- ══════════════════════════════ SLIDE 9 — FINANCEIRO ══ -->
+      <div class="slide" id="s9">
+        <div class="slide-bg"></div>
+        <div class="slide-content">
+          <div class="stagger">
+            <div class="slide-label">09 — Projeções Financeiras</div>
+            <div class="display d-md mb16">Números que<br><span class="green">sustentam o negócio.</span></div>
+            <div class="g4 mb16">
+              <div class="kpi" style="--kpi-color:#FF6B6B;"><div class="kpi-val">R$450k</div><div class="kpi-lbl">CAPEX Piloto</div><div class="kpi-sub">Investimento total</div></div>
+              <div class="kpi" style="--kpi-color:var(--accent);"><div class="kpi-val">R$22k</div><div class="kpi-lbl">Breakeven Mensal</div><div class="kpi-sub">Receita mínima</div></div>
+              <div class="kpi" style="--kpi-color:var(--green);"><div class="kpi-val">29%</div><div class="kpi-lbl">Margem EBITDA</div><div class="kpi-sub">Cenário base</div></div>
+              <div class="kpi" style="--kpi-color:var(--blue);"><div class="kpi-val">24 meses</div><div class="kpi-lbl">Payback Base</div><div class="kpi-sub">18–30 range</div></div>
+            </div>
+            <div class="g3">
+              <div class="fin-scenario">
+                <div class="pill pill-red mb8">Conservador</div>
+                <div class="display d-sm white">R$22,3k<span class="muted" style="font-size:16px;">/mês</span></div>
+                <div class="body-sm mt8">15 sessões/dia · EBITDA R$2,2k/mês · Payback 30 meses</div>
+              </div>
+              <div class="fin-scenario highlight">
+                <div class="pill pill-green mb8">⭐ Cenário Base</div>
+                <div class="display d-sm green">R$39,5k<span class="muted" style="font-size:16px;">/mês</span></div>
+                <div class="body-sm mt8">25 sessões/dia · EBITDA R$11,6k/mês · Payback 24 meses</div>
+              </div>
+              <div class="fin-scenario">
+                <div class="pill pill-blue mb8">Otimista</div>
+                <div class="display d-sm blue">R$66,5k<span class="muted" style="font-size:16px;">/mês</span></div>
+                <div class="body-sm mt8">40 sessões/dia · EBITDA R$27,9k/mês · Payback 18 meses</div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- ══════════════════════════════ SLIDE 10 — COMPETIÇÃO ══ -->
+      <div class="slide" id="s10">
+        <div class="slide-bg"></div>
+        <div class="slide-content">
+          <div class="stagger">
+            <div class="slide-label">10 — Competição & Posicionamento</div>
+            <div class="display d-md mb16">Onde ninguém está.<br><span class="green">É exatamente aí que vamos.</span></div>
+            <div class="g2">
+              <div class="card">
+                <div class="body-md white mb12" style="font-weight:600;">Análise Comparativa</div>
+                <div class="flex gap8" style="font-size:10px; color:var(--muted); margin-bottom:10px; font-family:'Space Mono',monospace; letter-spacing:1px;">
+                  <span style="flex:2;">ATRIBUTO</span>
+                  <span style="flex:1; text-align:center;">VOLTASPOT</span>
+                  <span style="flex:1; text-align:center;">ELETROPOSTO</span>
+                  <span style="flex:1; text-align:center;">POSTO TRAD.</span>
+                  <span style="flex:1; text-align:center;">SHOPPINGS</span>
+                </div>
+                <div class="comp-row"><span style="flex:2;">Rodovias secundárias</span><span style="flex:1;text-align:center;" class="comp-check">✅</span><span style="flex:1;text-align:center;" class="comp-check">❌</span><span style="flex:1;text-align:center;" class="comp-check">❌</span><span style="flex:1;text-align:center;" class="comp-check">❌</span></div>
+                <div class="comp-row"><span style="flex:2;">Serviços durante espera</span><span style="flex:1;text-align:center;" class="comp-check">✅</span><span style="flex:1;text-align:center;" class="comp-check">⚠️</span><span style="flex:1;text-align:center;" class="comp-check">⚠️</span><span style="flex:1;text-align:center;" class="comp-check">✅</span></div>
+                <div class="comp-row"><span style="flex:2;">100% self-service / automatizado</span><span style="flex:1;text-align:center;" class="comp-check">✅</span><span style="flex:1;text-align:center;" class="comp-check">❌</span><span style="flex:1;text-align:center;" class="comp-check">❌</span><span style="flex:1;text-align:center;" class="comp-check">❌</span></div>
+                <div class="comp-row"><span style="flex:2;">Mix de receita (não só recarga)</span><span style="flex:1;text-align:center;" class="comp-check">✅</span><span style="flex:1;text-align:center;" class="comp-check">❌</span><span style="flex:1;text-align:center;" class="comp-check">⚠️</span><span style="flex:1;text-align:center;" class="comp-check">⚠️</span></div>
+                <div class="comp-row"><span style="flex:2;">Modelo franqueável / escalável</span><span style="flex:1;text-align:center;" class="comp-check">✅</span><span style="flex:1;text-align:center;" class="comp-check">⚠️</span><span style="flex:1;text-align:center;" class="comp-check">❌</span><span style="flex:1;text-align:center;" class="comp-check">❌</span></div>
+                <div class="comp-row"><span style="flex:2;">App próprio + fidelidade</span><span style="flex:1;text-align:center;" class="comp-check">✅</span><span style="flex:1;text-align:center;" class="comp-check">⚠️</span><span style="flex:1;text-align:center;" class="comp-check">❌</span><span style="flex:1;text-align:center;" class="comp-check">❌</span></div>
+              </div>
+              <div class="flex-col gap12">
+                <div class="card">
+                  <div class="body-md white mb8" style="font-weight:600;">Vantagem Competitiva Sustentável</div>
+                  <ul class="ul-clean">
+                    <li><strong class="white">Localização:</strong> atua onde a concorrência não quer ou não consegue operar</li>
+                    <li><strong class="white">Automação:</strong> custo operacional até 3x menor que concorrentes com equipe presencial</li>
+                    <li><strong class="white">Mix de receita:</strong> sobrevive ao baixo tráfego inicial com receita de alimentação e publicidade</li>
+                    <li><strong class="white">Dados:</strong> IoT e CRM geram inteligência de tráfego valiosa para expansão e franqueados</li>
+                    <li><strong class="white">Territorialidade:</strong> primeiros pontos em rodovias criam barreira de entrada natural</li>
+                  </ul>
+                </div>
+                <div class="card" style="background:rgba(0,232,122,0.04); border-color:rgba(0,232,122,0.2);">
+                  <div class="body-sm green" style="font-weight:600; margin-bottom:4px;">Barreira de entrada real</div>
+                  <div class="body-sm">Uma vez instalado e com contrato de aluguel de 5+ anos em uma localização estratégica, o custo de replicação por um concorrente é proibitivo na mesma área.</div>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- ══════════════════════════════ SLIDE 11 — ROADMAP ══ -->
+      <div class="slide" id="s11">
+        <div class="slide-bg"></div>
+        <div class="slide-content">
+          <div class="stagger">
+            <div class="slide-label">11 — Roadmap</div>
+            <div class="display d-md mb20">Do conceito à rede.<br><span class="green">Fase a fase.</span></div>
+            <div class="g5">
+              <div class="road-phase active" style="--phase-color:var(--green);">
+                <div class="phase-time">MESES 1–2</div>
+                <div class="phase-title">📋 Estruturação</div>
+                <ul class="ul-clean">
+                  <li>Constituição jurídica</li>
+                  <li>Captação de sócios</li>
+                  <li>Seleção do terreno</li>
+                  <li>Cotação equipamentos</li>
+                </ul>
+                <div class="pill pill-green mt8" style="font-size:10px;">Você está aqui</div>
+              </div>
+              <div class="road-phase" style="--phase-color:var(--blue);">
+                <div class="phase-time">MESES 3–5</div>
+                <div class="phase-title">⚡ Licenciamento</div>
+                <ul class="ul-clean">
+                  <li>Alvará + licença ambiental</li>
+                  <li>Contrato de aluguel</li>
+                  <li>Pedido carregadores</li>
+                  <li>Dev app MVP</li>
+                </ul>
+              </div>
+              <div class="road-phase" style="--phase-color:var(--accent);">
+                <div class="phase-time">MESES 6–8</div>
+                <div class="phase-title">🏗️ Implantação</div>
+                <ul class="ul-clean">
+                  <li>Obra civil</li>
+                  <li>Instalação elétrica</li>
+                  <li>Setup vending + totem</li>
+                  <li>Testes e comissionamento</li>
+                </ul>
+              </div>
+              <div class="road-phase" style="--phase-color:var(--green);">
+                <div class="phase-time">MÊS 9–24</div>
+                <div class="phase-title">🚀 Operação</div>
+                <ul class="ul-clean">
+                  <li>Lançamento oficial</li>
+                  <li>Marketing digital</li>
+                  <li>Otimização de KPIs</li>
+                  <li>Documentação COF</li>
+                </ul>
+              </div>
+              <div class="road-phase" style="--phase-color:var(--accent);">
+                <div class="phase-time">PÓS MÊS 24</div>
+                <div class="phase-title">🤝 Franquia</div>
+                <ul class="ul-clean">
+                  <li>Registro INPI</li>
+                  <li>Oferta da franquia</li>
+                  <li>Meta: 5 unidades</li>
+                  <li>Expansão nacional</li>
+                </ul>
+              </div>
+            </div>
+            <div class="card mt12" style="background:rgba(0,232,122,0.04); border-color:rgba(0,232,122,0.2);">
+              <div class="flex gap20" style="flex-wrap:wrap; align-items:center;">
+                <div><div class="display d-sm green">Mês 9</div><div class="body-sm">Abertura do piloto</div></div>
+                <div style="color:var(--border); font-size:24px;">→</div>
+                <div><div class="display d-sm white">Mês 18</div><div class="body-sm">Breakeven (otimista)</div></div>
+                <div style="color:var(--border); font-size:24px;">→</div>
+                <div><div class="display d-sm accent">Mês 24</div><div class="body-sm">Inicio estrut. franquia</div></div>
+                <div style="color:var(--border); font-size:24px;">→</div>
+                <div><div class="display d-sm blue">Ano 4–5</div><div class="body-sm">Rede de 10+ pontos</div></div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- ══════════════════════════════ SLIDE 12 — ESTRUTURA ══ -->
+      <div class="slide" id="s12">
+        <div class="slide-bg"></div>
+        <div class="slide-content">
+          <div class="stagger">
+            <div class="slide-label">12 — Estrutura & Governança</div>
+            <div class="display d-md mb20">Operação enxuta.<br><span class="green">Tecnologia como espinha dorsal.</span></div>
+            <div class="g2">
+              <div class="flex-col gap12">
+                <div class="body-md white mb4" style="font-weight:600;">Modelo Operacional</div>
+                <div class="card">
+                  <div class="body-md mb12">O VoltaSpot opera com <strong class="green">equipe mínima</strong> graças à automação total:</div>
+                  <ul class="ul-clean">
+                    <li><strong class="white">Gestão Remota (1 pessoa):</strong> monitora todos os pontos via dashboard IoT — carregadores, câmeras, vendas</li>
+                    <li><strong class="white">Manutenção técnica (terceirizado):</strong> visita 1–2x/semana para reabastecimento e inspeção preventiva</li>
+                    <li><strong class="white">Suporte ao cliente:</strong> chatbot + WhatsApp Business + atendimento remoto, sem presença física</li>
+                    <li><strong class="white">Financeiro e marketing:</strong> gestão centralizada pelo sócio fundador</li>
+                  </ul>
+                </div>
+                <div class="card" style="background:rgba(0,232,122,0.04); border-color:rgba(0,232,122,0.2);">
+                  <div class="body-md green mb4" style="font-weight:600;">Custo de pessoal estimado</div>
+                  <div class="body-md">R$3.500–5.000/mês total (técnico part-time + serviços terceirizados) — vs R$18–25k de um ponto com equipe presencial.</div>
+                </div>
+              </div>
+              <div class="flex-col gap12">
+                <div class="body-md white mb4" style="font-weight:600;">Stack Tecnológico</div>
+                <div class="g2" style="gap:10px;">
+                  <div class="card"><div style="font-size:20px;margin-bottom:6px;">⚡</div><div style="font-size:12px;font-weight:600;color:var(--white);margin-bottom:4px;">OCPP 2.0</div><div class="body-sm">Protocolo open source para gestão dos carregadores</div></div>
+                  <div class="card"><div style="font-size:20px;margin-bottom:6px;">📱</div><div style="font-size:12px;font-weight:600;color:var(--white);margin-bottom:4px;">App Próprio</div><div class="body-sm">Pagamento, histórico, fidelidade e notificações</div></div>
+                  <div class="card"><div style="font-size:20px;margin-bottom:6px;">📊</div><div style="font-size:12px;font-weight:600;color:var(--white);margin-bottom:4px;">Dashboard IoT</div><div class="body-sm">Monitoramento em tempo real de todos os ativos</div></div>
+                  <div class="card"><div style="font-size:20px;margin-bottom:6px;">💳</div><div style="font-size:12px;font-weight:600;color:var(--white);margin-bottom:4px;">Multi-pagamento</div><div class="body-sm">PIX, cartão, app, plano — sem fricção</div></div>
+                </div>
+                <div class="card">
+                  <div class="body-md white mb8" style="font-weight:600;">Estrutura Jurídica</div>
+                  <ul class="ul-clean">
+                    <li>SAS (Sociedade Anônima Simplificada) — ideal para entrada de investidores</li>
+                    <li>Contrato de aluguel atípico (Lei nº 8.245/91) de 5–10 anos</li>
+                    <li>Registro de marca no INPI antes do lançamento da franquia</li>
+                    <li>COF (Circular de Oferta de Franquia) conforme Lei 13.966/2019</li>
+                  </ul>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- ══════════════════════════════ SLIDE 13 — USO DOS RECURSOS ══ -->
+      <div class="slide" id="s13">
+        <div class="slide-bg"></div>
+        <div class="slide-content">
+          <div class="stagger">
+            <div class="slide-label">13 — Uso dos Recursos</div>
+            <div class="display d-md mb20">R$450k que viram<br><span class="green">infraestrutura real.</span></div>
+            <div class="g2">
+              <div>
+                <div class="fund-bar-row">
+                  <div class="fund-bar-label"><span class="white">⚡ Carregadores EV (2 DC + 2 AC)</span><span class="green">R$114k · 25%</span></div>
+                  <div class="fund-bar-track"><div class="fund-bar-fill" style="width:0%; background:var(--green);" data-w="25%"></div></div>
+                </div>
+                <div class="fund-bar-row">
+                  <div class="fund-bar-label"><span class="white">🔌 Infraestrutura elétrica</span><span class="accent">R$80k · 18%</span></div>
+                  <div class="fund-bar-track"><div class="fund-bar-fill" style="width:0%; background:var(--accent);" data-w="18%"></div></div>
+                </div>
+                <div class="fund-bar-row">
+                  <div class="fund-bar-label"><span class="white">🏗️ Obra civil + cobertura</span><span style="color:var(--blue);">R$60k · 13%</span></div>
+                  <div class="fund-bar-track"><div class="fund-bar-fill" style="width:0%; background:var(--blue);" data-w="13%"></div></div>
+                </div>
+                <div class="fund-bar-row">
+                  <div class="fund-bar-label"><span class="white">🏪 Vending machines (4 un.)</span><span class="green">R$60k · 13%</span></div>
+                  <div class="fund-bar-track"><div class="fund-bar-fill" style="width:0%; background:var(--green);" data-w="13%"></div></div>
+                </div>
+                <div class="fund-bar-row">
+                  <div class="fund-bar-label"><span class="white">📱 Software + app MVP</span><span class="accent">R$40k · 9%</span></div>
+                  <div class="fund-bar-track"><div class="fund-bar-fill" style="width:0%; background:var(--accent);" data-w="9%"></div></div>
+                </div>
+                <div class="fund-bar-row">
+                  <div class="fund-bar-label"><span class="white">📺 Totens + câmeras + Wi-Fi</span><span style="color:var(--blue);">R$56k · 12%</span></div>
+                  <div class="fund-bar-track"><div class="fund-bar-fill" style="width:0%; background:var(--blue);" data-w="12%"></div></div>
+                </div>
+                <div class="fund-bar-row">
+                  <div class="fund-bar-label"><span class="white">🎯 Marketing lançamento</span><span class="green">R$10k · 2%</span></div>
+                  <div class="fund-bar-track"><div class="fund-bar-fill" style="width:0%; background:var(--green);" data-w="2%"></div></div>
+                </div>
+                <div class="fund-bar-row">
+                  <div class="fund-bar-label"><span class="white">🛡️ Reserva / contingência</span><span class="accent">R$30k · 7%</span></div>
+                  <div class="fund-bar-track"><div class="fund-bar-fill" style="width:0%; background:var(--accent);" data-w="7%"></div></div>
+                </div>
+              </div>
+              <div class="flex-col gap12">
+                <div class="kpi" style="--kpi-color:var(--red);"><div class="kpi-val">R$450k</div><div class="kpi-lbl">Total Aporte Necessário</div><div class="kpi-sub">CAPEX + capital de giro (3 meses)</div></div>
+                <div class="card">
+                  <div class="body-md white mb12" style="font-weight:600;">Possibilidades de Alavancagem</div>
+                  <ul class="ul-clean">
+                    <li><strong class="white">BNDES Finame:</strong> até 60% do valor dos carregadores com taxa subsidiada — pode reduzir necessidade de capital próprio para ~R$280k</li>
+                    <li><strong class="white">Cofinanciamento CEMIG:</strong> programa ativo de apoio a instalação de EVSE em MG</li>
+                    <li><strong class="white">Incentivos municipais:</strong> algumas prefeituras oferecem isenção de IPTU e taxas para investimentos em mobilidade limpa</li>
+                    <li><strong class="white">Parceria montadoras:</strong> BYD e Volvo têm programas de subsídio a pontos de recarga para parceiros de rede</li>
+                  </ul>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- ══════════════════════════════ SLIDE 14 — ASK ══ -->
+      <div class="slide" id="s14">
+        <div class="slide-bg"></div>
+        <div class="slide-content">
+          <div class="stagger" style="max-width:900px; margin:0 auto; text-align:center;">
+            <div class="slide-label" style="justify-content:center;">14 — O Convite</div>
+            <div class="ask-box">
+              <div class="body-sm mb12" style="letter-spacing:2px; text-transform:uppercase;">Captação — Ponto Piloto</div>
+              <div class="ask-amount">R$ 450 mil</div>
+              <div class="body-lg mt12 muted">para construir, validar e escalar<br>a primeira rede de recarga EV do interior do Brasil.</div>
+            </div>
+            <div class="g3 mt16">
+              <div class="card" style="text-align:left;">
+                <div class="pill pill-yellow mb12">Equity — Sócio</div>
+                <div class="display d-sm accent">20–49%</div>
+                <div class="body-sm mt8">Participação societária + gestão ativa. Dividendos a partir do mês 18 (cenário base).</div>
+              </div>
+              <div class="card" style="text-align:left; border-color:rgba(0,232,122,0.3); background:rgba(0,232,122,0.03);">
+                <div class="pill pill-green mb12">⭐ Investidor Anjo</div>
+                <div class="display d-sm green">5–15%</div>
+                <div class="body-sm mt8">Participação passiva + assento consultivo. Payback estimado 24–30 meses. Tag-along na saída.</div>
+              </div>
+              <div class="card" style="text-align:left;">
+                <div class="pill pill-blue mb12">Mútuo Conversível</div>
+                <div class="display d-sm blue">CDI +4%</div>
+                <div class="body-sm mt8">Proteção de capital com carência de 12 meses. Conversão automática em equity no Série A.</div>
+              </div>
+            </div>
+            <div class="card mt12" style="background:rgba(0,232,122,0.04); border-color:rgba(0,232,122,0.2); text-align:left;">
+              <div class="flex gap20" style="flex-wrap:wrap; align-items:center;">
+                <div class="body-md green" style="font-weight:600;">Além do retorno financeiro:</div>
+                <div class="pill pill-green">🌱 Crédito de carbono</div>
+                <div class="pill pill-blue">📊 Dados de tráfego exclusivos</div>
+                <div class="pill pill-yellow">🤝 Participação na rede de franquias</div>
+                <div class="pill pill-green">🇧🇷 Impacto real no interior do Brasil</div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- ══════════════════════════════ SLIDE 15 — CLOSING ══ -->
+      <div class="slide" id="s15">
+        <div class="slide-bg"></div>
+        <div class="slide-content" style="text-align:center; max-width:800px; margin:0 auto;">
+          <div class="stagger">
+            <div class="cover-bolt" style="margin-bottom:20px;">⚡</div>
+            <div class="display d-xl mb16">O futuro da<br>estrada brasileira<br><span class="green">é elétrico.</span></div>
+            <div class="body-lg muted mb28" style="max-width:560px; margin:0 auto 28px;">E vai precisar parar, recarregar e seguir viagem.<br>O VoltaSpot estará lá — antes de todos.</div>
+            <div class="divider" style="max-width:200px; margin:0 auto 28px;"></div>
+            <div class="flex gap20" style="justify-content:center; flex-wrap:wrap;">
+              <div class="card" style="text-align:left; min-width:220px;">
+                <div class="body-sm green mb4" style="letter-spacing:1.5px; text-transform:uppercase; font-family:'Space Mono',monospace;">Próximo Passo</div>
+                <div class="body-md white">Reunião de alinhamento para apresentar o Business Plan completo e discutir estrutura de entrada.</div>
+              </div>
+              <div class="card" style="text-align:left; min-width:220px;">
+                <div class="body-sm green mb4" style="letter-spacing:1.5px; text-transform:uppercase; font-family:'Space Mono',monospace;">Documentos Disponíveis</div>
+                <div class="body-md white">Business Model Canvas · Anexo Estratégico · Projeções financeiras · Due diligence ready</div>
+              </div>
+            </div>
+            <div class="pill pill-green mt28" style="font-size:13px; padding:10px 24px;">voltaspot.com.br · contato@voltaspot.com.br</div>
+          </div>
+        </div>
+      </div>
+
+    </div><!-- end track -->
+  </div><!-- end viewport -->
+
+  <!-- NAV BAR -->
+  <div class="nav-bar">
+    <div class="key-hint">
+      <span class="key">←</span><span class="key">→</span> navegar &nbsp;|&nbsp;
+      <span class="key">F</span> tela cheia
+    </div>
+    <div class="nav-dots" id="dots"></div>
+    <div style="display:flex; align-items:center; gap:16px;">
+      <div class="nav-counter">Slide <span id="cur">1</span> / 15</div>
+      <div class="nav-arrows">
+        <button class="nav-btn" id="prev" onclick="go(-1)">‹</button>
+        <button class="nav-btn" id="next" onclick="go(1)">›</button>
+      </div>
+    </div>
+  </div>
+</div>
+
+<script>
+const TOTAL = 15;
+let cur = 0;
+
+// Build dots
+const dotsEl = document.getElementById('dots');
+for (let i = 0; i < TOTAL; i++) {
+  const d = document.createElement('div');
+  d.className = 'dot';
+  d.onclick = () => goTo(i);
+  dotsEl.appendChild(d);
+}
+
+function goTo(n) {
+  cur = Math.max(0, Math.min(TOTAL-1, n));
+  document.getElementById('track').style.transform = `translateX(-${cur * 100}vw)`;
+  document.getElementById('cur').textContent = cur + 1;
+  document.getElementById('prev').disabled = cur === 0;
+  document.getElementById('next').disabled = cur === TOTAL - 1;
+
+  // Update dots
+  document.querySelectorAll('.dot').forEach((d, i) => d.classList.toggle('active', i === cur));
+
+  // Trigger visibility
+  document.querySelectorAll('.slide').forEach((s, i) => s.classList.toggle('visible', i === cur));
+
+  // Animate progress bars
+  setTimeout(() => {
+    document.querySelectorAll(`#s${cur+1} [data-w]`).forEach(el => {
+      el.style.width = el.dataset.w;
+    });
+  }, 300);
+}
+
+function go(dir) { goTo(cur + dir); }
+
+// Keyboard
+document.addEventListener('keydown', e => {
+  if (e.key === 'ArrowRight' || e.key === 'ArrowDown') go(1);
+  if (e.key === 'ArrowLeft' || e.key === 'ArrowUp') go(-1);
+  if (e.key === 'f' || e.key === 'F') {
+    if (!document.fullscreenElement) document.documentElement.requestFullscreen();
+    else document.exitFullscreen();
+  }
+});
+
+// Swipe
+let sx = 0;
+document.querySelector('.slides-viewport').addEventListener('touchstart', e => { sx = e.touches[0].clientX; });
+document.querySelector('.slides-viewport').addEventListener('touchend', e => {
+  const dx = e.changedTouches[0].clientX - sx;
+  if (Math.abs(dx) > 50) go(dx < 0 ? 1 : -1);
+});
+
+// Init
+goTo(0);
+</script>
+</body>
+</html>
